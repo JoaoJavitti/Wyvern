@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="script-src 'self' 'unsafe-inline' https://steamcdn-a.akamaihd.net;" />
+    <title>Wyvern Launcher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="splash-screen" class="splash-screen">
+        <h1 class="splash-logo anim-logo">WYVERN</h1>
+    </div>
+
+    <div id="app">
+        <aside class="sidebar">
+            <div class="logo-container">
+                <h1 class="anim-logo">WYVERN</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3 class="nav-title">BIBLIOTECA <span class="badge" id="total-games-badge">0</span></h3>
+                    <div class="nav-item focusable active" data-filter="recent">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> RECENTES
+                    </div>
+                    <div class="nav-item focusable" data-filter="favorite">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg> FAVORITOS
+                    </div>
+                    <div class="nav-item focusable" data-filter="all">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> TODOS
+                    </div>
+                </div>
+                <div class="nav-footer">
+                    <div class="nav-item focusable" id="options-btn" data-action="open-settings">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg> CONFIGURAÇÕES
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <p class="ui-hints">
+                    <img id="icon-launch" class="btn-icon" src="assets/outline-cross.svg"> Launch •
+                    <img id="icon-remove" class="btn-icon" src="assets/outline-triangle.svg"> Remove
+                </p>
+                <button class="add-game-btn focusable" data-action="add-game">+ ADICIONAR JOGO</button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <div id="hero-background" class="hero-background"></div>
+            
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <!-- Space for future breadcrumbs or left-aligned items -->
+                </div>
+                <div class="top-bar-right">
+                    <div class="search-container focusable" tabindex="-1" data-id="main-search">
+                        <input type="text" id="search-input" class="search-input" placeholder="Search games...">
+                    </div>
+                </div>
+            </header>
+
+            <section id="featured-game" class="hero-section">
+                <!-- Will be populated by JS -->
+            </section>
+
+            <div class="library-container">
+                <header class="library-header">
+                    <h2>MINHA BIBLIOTECA</h2>
+                    <div class="library-filters">
+                        <div class="filter-group focusable" data-action="change-sort">
+                            <span>ORDENAR POR:</span>
+                            <span class="filter-val" id="current-sort-display">DATA JOGADO <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="games-grid" class="games-grid">
+                    <!-- Games -->
+                </div>
+            </div>
+
+            <div id="drop-overlay" class="drop-overlay">
+                <div class="drop-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Drop Game Executable Here</h2>
+                    <p>Supports .exe and .lnk shortcuts</p>
+                </div>
+            </div>
+        </main>
+
+        <aside class="activity-sidebar">
+            <h3 class="sidebar-title">ATIVIDADE RECENTE</h3>
+            <div id="recent-activity-list" class="activity-list">
+                <!-- Will be populated by JS -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Game Options Modal -->
+    <div id="cover-source-modal" class="modal-hidden">
+        <div class="modal-panel">
+            <h2>Game Options</h2>
+            <input type="text" id="rename-input" style="opacity:0; position:absolute; pointer-events:none;" tabindex="-1">
+            <div class="button-grid" style="display:flex; flex-direction:column; gap:15px; margin-top:30px; width:100%;">
+                <button class="menu-btn focusable" data-action="rename-game">Rename Game</button>
+                <button class="menu-btn focusable" data-action="source-local">Custom Cover (Local)</button>
+                <button class="menu-btn focusable" data-action="source-online">Custom Cover (Online)</button>
+            </div>
+            <p class="explorer-hint" style="margin-top:40px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Select •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Cancel
+            </p>
+        </div>
+    </div>
+
+    <!-- Online Search Modal -->
+    <div id="online-search-modal" class="modal-hidden">
+        <div class="explorer-window">
+            <h2>Online Cover Search</h2>
+            <div class="explorer-toolbar" style="display:flex; justify-content:center; margin-bottom:15px;">
+                <div class="search-container focusable" tabindex="-1" data-id="online-search">
+                    <input type="text" id="online-search-input" class="search-input"
+                        placeholder="Search by game name (Steam)..." style="width: 500px;">
+                </div>
+            </div>
+            <div id="online-grid" class="explorer-grid">
+                <!-- items -->
+            </div>
+            <p class="explorer-hint" style="margin-top:15px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Apply •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Cancel
+            </p>
+        </div>
+    </div>
+
+    <!-- File Explorer Modal -->
+    <div id="file-explorer-modal" class="modal-hidden">
+        <div class="modal-content"
+            style="max-width: 95vw; width: 1200px; height: 90vh; display: flex; flex-direction: column;">
+            <h2 style="margin-bottom: 20px;">Select Custom Cover</h2>
+            <div
+                style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
+                <div class="explorer-path" id="explorer-path" style="margin:0; flex:1;">C:\</div>
+                <div style="display:flex; gap:10px;">
+                    <button class="menu-btn focusable sort-btn" data-action="sort" data-sort="name">Name <span
+                            class="sort-arrow"></span></button>
+                    <button class="menu-btn focusable sort-btn" data-action="sort" data-sort="date">Date <span
+                            class="sort-arrow"></span></button>
+                    <button class="menu-btn focusable sort-btn" data-action="sort" data-sort="size">Size <span
+                            class="sort-arrow"></span></button>
+                </div>
+                <div class="search-container focusable" tabindex="-1" data-id="exp-search">
+                    <input type="text" id="exp-search-input" class="search-input" placeholder="Filter files...">
+                </div>
+            </div>
+            <div id="explorer-grid" class="explorer-grid">
+                <!-- items -->
+            </div>
+            <p class="explorer-hint" style="margin-top:15px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Apply •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Cancel
+            </p>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal-hidden">
+        <div class="modal-content" style="max-width: 600px; text-align:left;">
+            <h2 id="error-title" style="color:#ff4d4d;">Error</h2>
+            <p id="error-desc" style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 20px;">Falha ao iniciar o Wyvern Launcher.</p>
+            <div style="background: rgba(0,0,0,0.5); padding: 20px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; color: #888; overflow: auto; max-height: 200px; width: 100%; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 20px;">
+                <code id="error-stack"></code>
+            </div>
+            <div class="error-actions" style="display:flex; gap:20px; width:100%; justify-content:flex-end; margin-top:20px;">
+                <button id="error-copy-btn" class="menu-btn focusable" data-action="copy-error">Copy to Clipboard</button>
+                <button id="error-close-btn" class="menu-btn focusable" data-action="dismiss-error">Dismiss</button>
+            </div>
+            <p class="explorer-hint" style="margin-top:20px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Select •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Dismiss
+            </p>
+        </div>
+    </div>
+
+    <!-- Exit System Modal -->
+    <div id="exit-modal" class="modal-hidden">
+        <div class="modal-panel" style="max-width: 500px;">
+            <h2 style="margin-bottom: 20px;">Fechar Sistema?</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; text-align: center;">Tem certeza que deseja encerrar o Wyvern?</p>
+            <div class="button-grid" style="display:flex; flex-direction:column; gap:15px; width:100%;">
+                <button class="menu-btn focusable" id="confirm-exit-btn" data-action="confirm-exit">Sim, Sair</button>
+                <button class="menu-btn focusable" id="cancel-exit-btn" data-action="cancel-exit">Cancelar</button>
+            </div>
+            <p class="explorer-hint" style="margin-top:40px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Selecionar •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Voltar
+            </p>
+        </div>
+    </div>
+
+    <!-- Options Modal -->
+    <div id="options-modal" class="modal-hidden">
+        <div class="modal-content" style="max-width: 800px; width: 90vw;">
+            <h2 style="margin-bottom: 25px;">Configurações do Sistema</h2>
+            
+            <div class="options-sections">
+                <section class="options-section">
+                    <h3>Geral</h3>
+                    <div class="option-item focusable" data-action="toggle-autostart">
+                        <div class="option-info">
+                            <span class="option-label">Abrir com o Windows</span>
+                            <span class="option-desc">Inicia o Wyvern automaticamente ao ligar o PC</span>
+                        </div>
+                        <div class="option-control">
+                            <div class="toggle-switch" id="autostart-toggle"></div>
+                        </div>
+                    </div>
+                    <div class="option-item focusable" data-action="toggle-closeonlaunch">
+                        <div class="option-info">
+                            <span class="option-label">Fechar ao abrir jogo</span>
+                            <span class="option-desc">Encerra o Wyvern automaticamente após iniciar um jogo</span>
+                        </div>
+                        <div class="option-control">
+                            <div class="toggle-switch" id="closeonlaunch-toggle"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="options-section">
+                    <h3>Controles (Gamepad)</h3>
+                    <div class="controls-grid">
+                        <div class="control-item focusable" data-action="remap" data-key="select">
+                            <span class="control-label">Selecionar / Abrir</span>
+                            <span class="control-binding" id="bind-select">Botão 0</span>
+                        </div>
+                        <div class="control-item focusable" data-action="remap" data-key="back">
+                            <span class="control-label">Voltar / Cancelar</span>
+                            <span class="control-binding" id="bind-back">Botão 1</span>
+                        </div>
+                        <div class="control-item focusable" data-action="remap" data-key="remove">
+                            <span class="control-label">Remover Jogo (Y/△)</span>
+                            <span class="control-binding" id="bind-remove">Botão 3</span>
+                        </div>
+                        <div class="control-item focusable" data-action="remap" data-key="cover">
+                            <span class="control-label">Opções do Jogo (Focus)</span>
+                            <span class="control-binding" id="bind-cover">Botão 8</span>
+                        </div>
+                        <div class="control-item focusable" data-action="remap" data-key="menu">
+                            <span class="control-label">Opções do Sistema</span>
+                            <span class="control-binding" id="bind-menu">Botão 9</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">Clique em uma ação e pressione o botão desejado no controle para remapear.</p>
+                </section>
+
+                <section class="options-section">
+                    <h3>Dispositivos Conectados</h3>
+                    <div id="joystick-list" class="joystick-list">
+                        <p style="color: var(--text-muted); font-size: 14px;">Nenhum controle detectado.</p>
+                    </div>
+                </section>
+            </div>
+
+            <p class="explorer-hint" style="margin-top:30px; text-align:center; color: var(--text-muted);">
+                <img class="btn-icon icon-select" src="assets/outline-cross.svg"> Selecionar •
+                <img class="btn-icon icon-back" src="assets/outline-circle.svg"> Voltar
+            </p>
+        </div>
+    </div>
+    <div id="virtual-keyboard" class="modal-hidden">
+        <div class="vkb-panel">
+            <div id="vkb-display" class="vkb-display"></div>
+            <div id="vkb-keys" class="vkb-keys">
+                <!-- Auto populated -->
+            </div>
+            <div class="vkb-hints"
+                style="margin-top: 25px; color: var(--text-muted); display:flex; gap:25px; justify-content: center; width:100%;">
+                <span><img class="btn-icon icon-select" src="assets/outline-bottom.svg"> Add Letter</span>
+                <span><img class="btn-icon icon-space" src="assets/outline-top.svg"> Space</span>
+                <span><img class="btn-icon icon-backspace" src="assets/outline-right.svg"> Backspace</span>
+                <span><img class="btn-icon icon-enter" src="assets/outline-square.svg"> Done</span>
+            </div>
+        </div>
+    </div>
+
+
+    <template id="game-card-template">
+        <div class="game-card focusable" tabindex="-1" data-type="game">
+            <div class="card-glass">
+                <div class="game-cover-container">
+                    <img class="game-cover-img" src="" alt="Cover" style="display:none;" />
+                    <div class="game-icon-fallback">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                            <path d="M6 12h4"></path>
+                            <path d="M8 10v4"></path>
+                            <path d="M15 13h.01"></path>
+                            <path d="M18 11h.01"></path>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Dynamic info inserted here -->
+                <div class="focus-ring"></div>
+            </div>
+        </div>
+    </template>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

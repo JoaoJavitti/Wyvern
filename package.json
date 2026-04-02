@@ -1,0 +1,30 @@
+{
+  "name": "wyvern-launcher",
+  "version": "1.0.0",
+  "description": "PC Game Launcher with Joystick support",
+  "author": "Wyvern Team",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.wyvern.launcher",
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Wyvern Launcher"
+    }
+  }
+}
